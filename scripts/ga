@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+# scripts/ga — Unix/macOS entry-point for go-GenericAgent CLI.
+# Mirrors ga (shell script) — invokes the compiled go-GenericAgent binary.
+# Add the directory containing this script to PATH, or symlink to /usr/local/bin/ga.
+
+set -e
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+BINARY="$SCRIPT_DIR/../go-GenericAgent"
+
+if [ ! -f "$BINARY" ]; then
+  # Fallback: look for go-GenericAgent on PATH
+  BINARY="go-GenericAgent"
+fi
+
+exec "$BINARY" "$@"

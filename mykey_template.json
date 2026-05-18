@@ -1,0 +1,137 @@
+{
+  "_comment": [
+    "go-GenericAgent — mykey.json configuration template",
+    "Copy this file to mykey.json and fill in your credentials.",
+    "",
+    "Quick start:",
+    "  1. Copy this file to mykey.json",
+    "  2. Uncomment and fill ONE session block below",
+    "  3. Run: go-GenericAgent  (or: ga chat)",
+    "",
+    "Session detection rules (variable name keywords → session type):",
+    "  name contains 'native' + 'claude'  → NativeClaudeSession  (Anthropic API)",
+    "  name contains 'native' + 'oai'     → NativeOAISession     (OpenAI-compatible)",
+    "  name contains 'mixin'              → MixinSession         (failover across sessions)",
+    "  name contains 'claude' (no native) → ClaudeSession        (text-protocol, legacy)",
+    "  name contains 'oai'   (no native)  → LLMSession           (text-protocol, legacy)",
+    "",
+    "Runtime overrides in the agent REPL:",
+    "  /session.reasoning_effort=high",
+    "  /session.thinking_type=adaptive",
+    "  /session.temperature=0.3",
+    "  /session.max_tokens=16384"
+  ],
+
+  "_comment_fields": {
+    "apikey":          "Required. sk-ant-* → x-api-key header; all others → Bearer auth.",
+    "apibase":         "Required. Auto-completes: 'https://host' → appends '/v1/chat/completions'.",
+    "model":           "Required. Suffix '[1m]' triggers 1M-context beta (stripped before send).",
+    "name":            "Optional. Display name; also used as the key in mixin_config.llm_nos.",
+    "proxy":           "Optional. Per-session proxy, e.g. 'http://127.0.0.1:7890'.",
+    "context_win":     "Default 24000 (NativeClaudeSession: 28000). History trim threshold.",
+    "max_retries":     "Default 1. Auto-retry on 429/408/5xx.",
+    "connect_timeout": "Default 5 (seconds).",
+    "read_timeout":    "Default 30 (seconds). Increase for slow streams.",
+    "stream":          "Default true. Set false if upstream CDN truncates SSE.",
+    "temperature":     "Default 1.0.",
+    "max_tokens":      "Default 8192.",
+    "reasoning_effort":"OpenAI o-series thinking budget: none|minimal|low|medium|high|xhigh.",
+    "thinking_type":   "Claude native thinking: 'adaptive'|'enabled'|'disabled'.",
+    "thinking_budget_tokens": "Required when thinking_type='enabled'. e.g. 32768.",
+    "fake_cc_system_prompt":  "Set true for CC-switch relay endpoints (non-official Anthropic).",
+    "api_mode":        "'chat_completions' (default) or 'responses' for /v1/responses."
+  },
+
+  "_EXAMPLES_UNCOMMENT_ONE": {
+
+    "_1_NativeClaudeSession_anthropic_direct": {
+      "native_claude_config": {
+        "name": "claude",
+        "apikey": "sk-ant-YOUR_ANTHROPIC_KEY",
+        "apibase": "https://api.anthropic.com",
+        "model": "claude-opus-4-7[1m]",
+        "thinking_type": "adaptive"
+      }
+    },
+
+    "_1b_NativeClaudeSession_cc_relay": {
+      "native_claude_config0": {
+        "name": "cc-relay",
+        "apikey": "sk-user-YOUR_RELAY_KEY",
+        "apibase": "https://YOUR_CC_SWITCH_HOST/claude/office",
+        "model": "claude-opus-4-7",
+        "fake_cc_system_prompt": true,
+        "thinking_type": "adaptive"
+      }
+    },
+
+    "_2_NativeOAISession_openai_direct": {
+      "native_oai_config": {
+        "name": "gpt",
+        "apikey": "sk-YOUR_OPENAI_KEY",
+        "apibase": "https://api.openai.com/v1",
+        "model": "gpt-5.4",
+        "api_mode": "chat_completions"
+      }
+    },
+
+    "_2b_NativeOAISession_gemini": {
+      "native_oai_config_gemini": {
+        "name": "gemini",
+        "apikey": "YOUR_GEMINI_API_KEY",
+        "apibase": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-2.5-pro"
+      }
+    },
+
+    "_2c_NativeOAISession_deepseek": {
+      "native_oai_config_ds": {
+        "name": "deepseek",
+        "apikey": "sk-YOUR_DEEPSEEK_KEY",
+        "apibase": "https://api.deepseek.com/v1",
+        "model": "deepseek-reasoner",
+        "read_timeout": 120
+      }
+    },
+
+    "_3_MixinSession_failover": {
+      "mixin_config": {
+        "llm_nos": ["claude", "gpt"],
+        "max_retries": 10,
+        "base_delay": 0.5
+      }
+    }
+  },
+
+  "_comment_integrations": "Optional chat platform tokens — fill and rename key without leading underscore",
+
+  "_tg_bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+  "_tg_allowed_users": [123456789],
+
+  "_feishu_app_id": "cli_YOUR_FEISHU_APP_ID",
+  "_feishu_app_secret": "YOUR_FEISHU_APP_SECRET",
+  "_feishu_encrypt_key": "",
+  "_feishu_verification_token": "",
+
+  "_discord_token": "YOUR_DISCORD_BOT_TOKEN",
+  "_discord_channel_id": 0,
+
+  "_dingtalk_client_id": "YOUR_DINGTALK_CLIENT_ID",
+  "_dingtalk_client_secret": "YOUR_DINGTALK_CLIENT_SECRET",
+
+  "_wecom_corp_id": "YOUR_WECOM_CORP_ID",
+  "_wecom_agent_id": 0,
+  "_wecom_secret": "YOUR_WECOM_SECRET",
+  "_wecom_token": "",
+  "_wecom_encoding_aes_key": "",
+
+  "_qq_appid": "YOUR_QQ_BOT_APPID",
+  "_qq_secret": "YOUR_QQ_BOT_SECRET",
+
+  "_comment_langfuse": "Optional Langfuse observability — fill and rename key without leading underscore",
+  "_langfuse_config": {
+    "public_key": "pk-lf-YOUR_PUBLIC_KEY",
+    "secret_key": "sk-lf-YOUR_SECRET_KEY",
+    "host": "https://cloud.langfuse.com"
+  }
+}
