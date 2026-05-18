@@ -56,10 +56,20 @@ go build -o skillsearch ./cmd/skillsearch
 go build -o ga_cli      ./cmd/ga_cli
 ```
 
-或一次性构建全部组件：
+或一次性构建全部组件 (Windows Powershell)：
 
 ```bash
-go build ./...
+bun .\scripts\release\build-dist.js
+```
+
+Windows 下需要 cgo，采用的mingw64，此配置和安装可以要AI自行完成
+
+```bash
+// ─── CGO / ONNX Runtime 检测 ──────────────────────────────────────────────────
+// CGO 仅在本机 windows-amd64 原生编译时启用（交叉编译不支持 CGO）。
+// onnxruntime 路径优先读取环境变量 ORT_LIB_LOCATION，否则尝试默认安装路径。
+const ORT_BASE_DEFAULT = 'C:\\devtools\\onnxruntime\\onnxruntime-win-x64-1.21.0';
+const MINGW_BIN        = 'C:\\msys64\\mingw64\\bin';
 ```
 
 ### 2. 配置 API Key
@@ -160,7 +170,7 @@ cp mykey_template.json mykey.json
        ├─ 命令行对话        →  ./go-GenericAgent chat
        ├─ Web 浏览器        →  ./launch  或  ./go-GenericAgent conductor
        ├─ 多服务挂机        →  ./hub --start / --all
-        ├─ 机器人集成         →  ./hub --start frontends/tg  （需 mykey.json 含 token）
+       ├─ 机器人集成         →  ./hub --start frontends/tg  （需 mykey.json 含 token）
        ├─ 定时/自治         →  ./go-GenericAgent reflect -m scheduler|autonomous|goal_mode
        └─ IDE 集成          →  ./go-GenericAgent acp  （由插件拉起）
 ```

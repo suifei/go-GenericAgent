@@ -12,7 +12,7 @@
 //
 // Usage:
 //
-//	go-GenericAgent-launch [--port PORT] [--host HOST] [--tg] [--feishu] [--discord]
+//	launch [--port PORT] [--host HOST] [--tg] [--feishu] [--discord]
 //	                [--wecom] [--dingtalk] [--qq] [--sched] [--llm N]
 package main
 
@@ -56,11 +56,11 @@ func main() {
 	if runtime.GOOS == "windows" {
 		ext = ".exe"
 	}
-	go-GenericAgent := filepath.Join(dir, "go-GenericAgent"+ext)
-	if _, statErr := os.Stat(go-GenericAgent); statErr != nil {
+	goGenericAgent := filepath.Join(dir, "go-GenericAgent"+ext)
+	if _, statErr := os.Stat(goGenericAgent); statErr != nil {
 		// Fallback: search PATH
 		if p, lookErr := exec.LookPath("go-GenericAgent"); lookErr == nil {
-			go-GenericAgent = p
+			goGenericAgent = p
 		}
 	}
 
@@ -73,7 +73,7 @@ func main() {
 
 	// ── start conductor ───────────────────────────────────────────────────────
 	conductorArgs := []string{"conductor", "--host", *host, "--port", fmt.Sprintf("%d", listenPort)}
-	conductorProc := startService(go-GenericAgent, conductorArgs, "conductor")
+	conductorProc := startService(goGenericAgent, conductorArgs, "conductor")
 	defer conductorProc.Process.Kill() //nolint:errcheck
 
 	// ── wait for server to accept connections (max 5 s) ──────────────────────
@@ -96,7 +96,7 @@ func main() {
 	var children []*exec.Cmd
 
 	spawn := func(label string, args []string) {
-		p := startService(go-GenericAgent, args, label)
+		p := startService(goGenericAgent, args, label)
 		children = append(children, p)
 	}
 

@@ -4,8 +4,8 @@
 //
 // Usage:
 //
-//	go-GenericAgent-hub [--start service1,service2] [--list]
-//	go-GenericAgent-hub                    # interactive: shows services, toggle with Enter
+//	hub [--start service1,service2] [--list]
+//	hub                    # interactive: shows services, toggle with Enter
 package main
 
 import (

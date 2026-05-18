@@ -266,7 +266,7 @@ func TestUpdate_DoneMsg_AlreadyStreamedLastLine_NoAppend(t *testing.T) {
 
 // ── View ──────────────────────────────────────────────────────────────────────
 
-func TestView_Containsgo-GenericAgent(t *testing.T) {
+func TestView_ContainsGoGenericAgent(t *testing.T) {
 	m := makeModel()
 	m.width = 80
 	out := m.View()

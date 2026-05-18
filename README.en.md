@@ -56,10 +56,20 @@ go build -o skillsearch ./cmd/skillsearch
 go build -o ga_cli ./cmd/ga_cli
 ```
 
-Or build everything:
+Or build everything (Windows Powershell):
 
 ```bash
-go build ./...
+bun .\scripts\release\build-dist.js
+```
+
+Under Windows, cgo is required, and mingw64 is used. This configuration and installation can be automatically completed by AI
+
+```bash
+// ─── CGO / ONNX Runtime Detection ────────────────────────────────────────────
+// CGO is only enabled during native compilation for windows-amd64 on this machine (cross-compilation does not support CGO).
+// The onnxruntime path will first read the environment variable ORT_LIB_LOCATION, otherwise it will attempt to use the default installation path.
+const ORT_BASE_DEFAULT = 'C:\\devtools\\onnxruntime\\onnxruntime-win-x64-1.21.0';
+const MINGW_BIN        = 'C:\\msys64\\mingw64\\bin';
 ```
 
 ### 2. Configure API Key
