@@ -23,11 +23,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/frontends/acp"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/frontends/conductor"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/ga_cli"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/llm"
+	"github.com/suifei/go-GenericAgent/internal/agent"
+	"github.com/suifei/go-GenericAgent/internal/frontends/acp"
+	"github.com/suifei/go-GenericAgent/internal/frontends/conductor"
+	"github.com/suifei/go-GenericAgent/internal/ga_cli"
+	"github.com/suifei/go-GenericAgent/internal/llm"
 )
 
 // ─────────────────────────────────────────────────────────────────────────────

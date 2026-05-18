@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	compress "github.com/go-GenericAgent/go-GenericAgent/internal/memory/sessions"
+	compress "github.com/suifei/go-GenericAgent/internal/memory/sessions"
 )
 
 // ─── CompressSession — JSON format ───────────────────────────────────────────

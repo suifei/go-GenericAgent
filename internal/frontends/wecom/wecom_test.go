@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
-	chatcommon "github.com/go-GenericAgent/go-GenericAgent/internal/frontends/chatcommon"
+	"github.com/suifei/go-GenericAgent/internal/agent"
+	chatcommon "github.com/suifei/go-GenericAgent/internal/frontends/chatcommon"
 )
 
 // ── isAllowed ─────────────────────────────────────────────────────────────────

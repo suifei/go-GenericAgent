@@ -18,9 +18,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
-	chatcommon "github.com/go-GenericAgent/go-GenericAgent/internal/frontends/chatcommon"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/llm"
+	"github.com/suifei/go-GenericAgent/internal/agent"
+	chatcommon "github.com/suifei/go-GenericAgent/internal/frontends/chatcommon"
+	"github.com/suifei/go-GenericAgent/internal/llm"
 	botgo "github.com/tencent-connect/botgo"
 	"github.com/tencent-connect/botgo/dto"
 	"github.com/tencent-connect/botgo/openapi"

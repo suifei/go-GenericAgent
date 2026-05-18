@@ -32,9 +32,9 @@ import (
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
-	chatcommon "github.com/go-GenericAgent/go-GenericAgent/internal/frontends/chatcommon"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/llm"
+	"github.com/suifei/go-GenericAgent/internal/agent"
+	chatcommon "github.com/suifei/go-GenericAgent/internal/frontends/chatcommon"
+	"github.com/suifei/go-GenericAgent/internal/llm"
 )
 
 // ─── Styles ──────────────────────────────────────────────────────────────────

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/llm"
+	"github.com/suifei/go-GenericAgent/internal/llm"
 )
 
 // ─────────────────────────────────────────────────────────────────────────────

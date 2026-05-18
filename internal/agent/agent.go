@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/llm"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/loop"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/plugins/langfuse"
+	"github.com/suifei/go-GenericAgent/internal/llm"
+	"github.com/suifei/go-GenericAgent/internal/loop"
+	"github.com/suifei/go-GenericAgent/internal/plugins/langfuse"
 )
 
 // TaskRequest carries a single user task.

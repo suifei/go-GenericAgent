@@ -21,9 +21,9 @@ import (
 	larkws "github.com/larksuite/oapi-sdk-go/v3/event/dispatcher"
 	larkim "github.com/larksuite/oapi-sdk-go/v3/service/im/v1"
 	larkwsclient "github.com/larksuite/oapi-sdk-go/v3/ws"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
-	chatcommon "github.com/go-GenericAgent/go-GenericAgent/internal/frontends/chatcommon"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/llm"
+	"github.com/suifei/go-GenericAgent/internal/agent"
+	chatcommon "github.com/suifei/go-GenericAgent/internal/frontends/chatcommon"
+	"github.com/suifei/go-GenericAgent/internal/llm"
 )
 
 // App is the Feishu bot frontend.

@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/simphtml"
+	"github.com/suifei/go-GenericAgent/internal/simphtml"
 )
 
 // ─── OptimizeHTMLForTokens ────────────────────────────────────────────────────

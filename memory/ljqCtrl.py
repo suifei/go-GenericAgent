@@ -21,7 +21,7 @@ def _find_exe() -> str:
     """Return path to go-GenericAgent.exe: env-var → sibling dir → PATH fallback."""
     if v := os.environ.get("go-GenericAgent_EXE"):
         return v
-    # go-GenericAgent/memory/ljqCtrl.py → go-GenericAgent/go-GenericAgent.exe (one level up)
+    # go-GenericAgent/memory/ljqCtrl.py → suifei/go-GenericAgent.exe (one level up)
     here = os.path.dirname(os.path.abspath(__file__))
     candidate = os.path.normpath(os.path.join(here, "..", "go-GenericAgent.exe"))
     if os.path.isfile(candidate):

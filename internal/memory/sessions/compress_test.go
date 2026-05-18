@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	compress "github.com/go-GenericAgent/go-GenericAgent/internal/memory/sessions"
+	compress "github.com/suifei/go-GenericAgent/internal/memory/sessions"
 )
 
 // makeRawSession writes a synthetic raw-format session file and returns its path.

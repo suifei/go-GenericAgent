@@ -32,7 +32,7 @@ This is practical and repeatable for real-world codebases, not only demos.
 
 ```powershell
 # Windows (PowerShell)
-git clone https://github.com/go-GenericAgent/go-GenericAgent.git
+git clone https://github.com/suifei/go-GenericAgent.git
 cd go-GenericAgent
 go build -o go-GenericAgent.exe ./cmd/go-GenericAgent
 go build -o ga.exe ./cmd/ga
@@ -45,7 +45,7 @@ go build -o ga_cli.exe ./cmd/ga_cli
 
 ```bash
 # Linux / macOS
-git clone https://github.com/go-GenericAgent/go-GenericAgent.git
+git clone https://github.com/suifei/go-GenericAgent.git
 cd go-GenericAgent
 go build -o go-GenericAgent ./cmd/go-GenericAgent
 go build -o ga ./cmd/ga

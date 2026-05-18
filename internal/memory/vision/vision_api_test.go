@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	vision "github.com/go-GenericAgent/go-GenericAgent/internal/memory/vision"
+	vision "github.com/suifei/go-GenericAgent/internal/memory/vision"
 )
 
 // ─── helpers ─────────────────────────────────────────────────────────────────

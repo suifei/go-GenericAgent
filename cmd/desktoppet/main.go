@@ -17,7 +17,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/frontends/desktoppet"
+	"github.com/suifei/go-GenericAgent/internal/frontends/desktoppet"
 )
 
 func main() {

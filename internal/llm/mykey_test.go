@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/llm"
+	"github.com/suifei/go-GenericAgent/internal/llm"
 )
 
 // ── GetStr ────────────────────────────────────────────────────────────────────
@@ -246,4 +246,3 @@ func TestScriptDir_NonEmpty(t *testing.T) {
 		t.Error("ScriptDir should return non-empty string")
 	}
 }
-

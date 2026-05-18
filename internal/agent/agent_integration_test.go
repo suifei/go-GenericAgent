@@ -20,8 +20,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/llm"
+	"github.com/suifei/go-GenericAgent/internal/agent"
+	"github.com/suifei/go-GenericAgent/internal/llm"
 )
 
 // chdirToProjectRoot temporarily changes the working directory to the

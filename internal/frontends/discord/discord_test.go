@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	dg "github.com/bwmarrin/discordgo"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
+	"github.com/suifei/go-GenericAgent/internal/agent"
 )
 
 // ── isAllowed ─────────────────────────────────────────────────────────────────

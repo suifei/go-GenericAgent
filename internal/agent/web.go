@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/llm"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/loop"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/simphtml"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/tmwebdriver"
+	"github.com/suifei/go-GenericAgent/internal/llm"
+	"github.com/suifei/go-GenericAgent/internal/loop"
+	"github.com/suifei/go-GenericAgent/internal/simphtml"
+	"github.com/suifei/go-GenericAgent/internal/tmwebdriver"
 )
 
 // ─── Driver singleton ─────────────────────────────────────────────────────────

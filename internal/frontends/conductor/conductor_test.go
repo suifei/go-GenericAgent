@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
+	"github.com/suifei/go-GenericAgent/internal/agent"
 )
 
 // ── extractLastSummary ────────────────────────────────────────────────────────

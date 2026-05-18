@@ -11,7 +11,7 @@
 | Target project | `go-GenericAgent` (Go 1.25.0) |
 | Migration date | 2026-05 |
 | Migration tool | [lang-migration-skill](https://github.com/suifei/lang-migration-skill)（AI-driven，阶段 P0–P5） |
-| Go module | `github.com/go-GenericAgent/go-GenericAgent` |
+| Go module | `github.com/suifei/go-GenericAgent` |
 | Source root | `d:/works/GenericAgent/genericagent/` |
 | Target root | `d:/works/GenericAgent/go-GenericAgent/` |
 
@@ -150,7 +150,7 @@ go test ./internal/frontends/chatcommon/... ./internal/llm/... ./internal/simpht
 === RUN   TestSplitText_LargeText4000Limit     --- PASS (0.00s)
 === RUN   TestExtractFiles_FindsRefs           --- PASS (0.00s)
 === RUN   TestStripFiles_RemovesRefs           --- PASS (0.00s)
-ok  github.com/go-GenericAgent/go-GenericAgent/internal/frontends/chatcommon   0.373s
+ok  github.com/suifei/go-GenericAgent/internal/frontends/chatcommon   0.373s
 
 === RUN   TestAutoMakeURL_DollarSignEndsURL    --- PASS (0.00s)
 === RUN   TestAutoMakeURL_AlreadyEndsWithPath  --- PASS (0.00s)
@@ -166,7 +166,7 @@ ok  github.com/go-GenericAgent/go-GenericAgent/internal/frontends/chatcommon   0
 === RUN   TestGetStr_ReturnsDefault            --- PASS (0.00s)
 === RUN   TestGetStr_MissingKeyReturnsEmpty    --- PASS (0.00s)
 === RUN   TestAutoMakeURL_PathWithLeadingSlash --- PASS (0.00s)
-ok  github.com/go-GenericAgent/go-GenericAgent/internal/llm  0.500s
+ok  github.com/suifei/go-GenericAgent/internal/llm  0.500s
 
 === RUN   TestOptimizeHTMLForTokens_RemovesStyleAttr       --- PASS (0.00s)
 === RUN   TestOptimizeHTMLForTokens_RemovesDataVAttributes --- PASS (0.00s)
@@ -177,7 +177,7 @@ ok  github.com/go-GenericAgent/go-GenericAgent/internal/llm  0.500s
 === RUN   TestFindChangedElements_ModifiedElement          --- PASS (0.00s)
 === RUN   TestSmartTruncate_WithinBudget                   --- PASS (0.00s)
 === RUN   TestSmartTruncate_OverBudgetTruncates            --- PASS (0.00s)
-ok  github.com/go-GenericAgent/go-GenericAgent/internal/simphtml  0.299s
+ok  github.com/suifei/go-GenericAgent/internal/simphtml  0.299s
 
 TOTAL: 27 tests, 0 failures
 ```

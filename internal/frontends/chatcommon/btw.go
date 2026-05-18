@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
+	"github.com/suifei/go-GenericAgent/internal/agent"
 )
 
 const btwTimeoutSec = 120

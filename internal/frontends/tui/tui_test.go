@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	tea "github.com/charmbracelet/bubbletea"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
+	"github.com/suifei/go-GenericAgent/internal/agent"
 )
 
 // ── appendLine / history ──────────────────────────────────────────────────────

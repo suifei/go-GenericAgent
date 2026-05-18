@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/coderun"
+	"github.com/suifei/go-GenericAgent/internal/coderun"
 )
 
 func TestHeader_ContainsPackageMain(t *testing.T) {

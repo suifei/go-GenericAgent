@@ -31,19 +31,19 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
-	chatcommon "github.com/go-GenericAgent/go-GenericAgent/internal/frontends/chatcommon"
 	qrcode "github.com/skip2/go-qrcode"
+	"github.com/suifei/go-GenericAgent/internal/agent"
+	chatcommon "github.com/suifei/go-GenericAgent/internal/frontends/chatcommon"
 )
 
 // ─── iLink API constants ─────────────────────────────────────────────────────
 
 const (
-	apiBase       = "https://ilinkai.weixin.qq.com"
-	botVer        = "2.1.10"
-	ilinkAppID    = "bot"
-	userAgent     = "openclaw-weixin/" + botVer
-	cdnBase       = "https://novac2c.cdn.weixin.qq.com/c2c"
+	apiBase    = "https://ilinkai.weixin.qq.com"
+	botVer     = "2.1.10"
+	ilinkAppID = "bot"
+	userAgent  = "openclaw-weixin/" + botVer
+	cdnBase    = "https://novac2c.cdn.weixin.qq.com/c2c"
 
 	msgUser     = 1
 	msgBot      = 2
@@ -309,10 +309,10 @@ func (c *WxBotClient) SendTyping(toUserID, typingTicket string, cancel bool) err
 		status = 2
 	}
 	_, err := c.post("ilink/bot/sendtyping", map[string]any{
-		"ilink_user_id":  toUserID,
-		"typing_ticket":  typingTicket,
-		"status":         status,
-		"base_info":      map[string]any{"channel_version": botVer},
+		"ilink_user_id": toUserID,
+		"typing_ticket": typingTicket,
+		"status":        status,
+		"base_info":     map[string]any{"channel_version": botVer},
 	}, 10*time.Second)
 	return err
 }
@@ -489,15 +489,15 @@ func (c *WxBotClient) sendMedia(toUserID, filePath string, mediaType, itemType i
 	ciphertextSize := ((len(raw) / 16) + 1) * 16
 
 	body := map[string]any{
-		"filekey":        filekey,
-		"media_type":     mediaType,
-		"to_user_id":     toUserID,
-		"rawsize":        len(raw),
-		"rawfilemd5":     fmt.Sprintf("%x", h),
-		"filesize":       ciphertextSize,
-		"no_need_thumb":  itemKey != "image_item" && itemKey != "video_item",
-		"aeskey":         fmt.Sprintf("%x", aesKey),
-		"base_info":      map[string]any{"channel_version": botVer},
+		"filekey":       filekey,
+		"media_type":    mediaType,
+		"to_user_id":    toUserID,
+		"rawsize":       len(raw),
+		"rawfilemd5":    fmt.Sprintf("%x", h),
+		"filesize":      ciphertextSize,
+		"no_need_thumb": itemKey != "image_item" && itemKey != "video_item",
+		"aeskey":        fmt.Sprintf("%x", aesKey),
+		"base_info":     map[string]any{"channel_version": botVer},
 	}
 
 	var thumbRaw []byte
@@ -832,7 +832,7 @@ func turnParts(t string) ([]string, string) {
 	if len(turns) == 0 {
 		return nil, t
 	}
-	return append([]string{parts[0]}, turns[:len(turns)-1]...), turns[len(turns)-1]+last
+	return append([]string{parts[0]}, turns[:len(turns)-1]...), turns[len(turns)-1] + last
 }
 
 // ─── App (GenericAgent frontend) ─────────────────────────────────────────────
@@ -915,13 +915,13 @@ func (a *App) onMessage(bot *WxBotClient, msg map[string]any) {
 		if len(args) > 1 {
 			var n int
 			fmt.Sscan(args[1], &n)
-				a.ag.NextLLM(n)
-				llms := a.ag.ListLLMs()
-				if n >= 0 && n < len(llms) {
-					bot.SendText(uid, fmt.Sprintf("切换到 [%d] %s", llms[n].Index, llms[n].Name), ctx)
-				} else {
-					bot.SendText(uid, fmt.Sprintf("用法: /llm <0-%d>", len(llms)-1), ctx)
-				}
+			a.ag.NextLLM(n)
+			llms := a.ag.ListLLMs()
+			if n >= 0 && n < len(llms) {
+				bot.SendText(uid, fmt.Sprintf("切换到 [%d] %s", llms[n].Index, llms[n].Name), ctx)
+			} else {
+				bot.SendText(uid, fmt.Sprintf("用法: /llm <0-%d>", len(llms)-1), ctx)
+			}
 		} else {
 			var lines []string
 			for _, lm := range a.ag.ListLLMs() {
@@ -990,7 +990,7 @@ func (a *App) handleTask(bot *WxBotClient, uid, ctx, text string, mediaPaths []s
 	timeout := time.NewTimer(300 * time.Second)
 	defer timeout.Stop()
 
-	loop:
+loop:
 	for {
 		select {
 		case item, ok := <-dq:

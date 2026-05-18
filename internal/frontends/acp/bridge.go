@@ -14,7 +14,7 @@ import (
 	"sync"
 
 	"github.com/google/uuid"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/agent"
+	"github.com/suifei/go-GenericAgent/internal/agent"
 )
 
 // ─────────────────────────────────────────────────────────────────────────────

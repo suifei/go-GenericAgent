@@ -9,8 +9,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/llm"
-	"github.com/go-GenericAgent/go-GenericAgent/internal/loop"
+	"github.com/suifei/go-GenericAgent/internal/llm"
+	"github.com/suifei/go-GenericAgent/internal/loop"
 )
 
 // GenericAgentHandler implements loop.Handler.

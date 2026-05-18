@@ -3,7 +3,7 @@ package langfuse_test
 import (
 	"testing"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/plugins/langfuse"
+	"github.com/suifei/go-GenericAgent/internal/plugins/langfuse"
 )
 
 // ─── NewFromMap ───────────────────────────────────────────────────────────────

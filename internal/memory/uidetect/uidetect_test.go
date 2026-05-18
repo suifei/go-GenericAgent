@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/memory/uidetect"
+	"github.com/suifei/go-GenericAgent/internal/memory/uidetect"
 )
 
 func TestDefaultModel(t *testing.T) {

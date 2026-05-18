@@ -17,7 +17,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/go-GenericAgent/go-GenericAgent/internal/memory/skillsearch"
+	"github.com/suifei/go-GenericAgent/internal/memory/skillsearch"
 )
 
 func main() {
